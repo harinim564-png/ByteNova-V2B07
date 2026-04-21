@@ -1,0 +1,217 @@
+/* =========================
+   🌌 MAIN BACKGROUND
+   ========================= */
+
+/* Dark luxury gradient:
+   #020617 → deep navy (base)
+   #0f172a → rich blue-black
+   #1e293b → soft elevation tone */
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 20% 20%, #1e293b, #020617);
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+/* =========================
+   🌟 GLOBAL STYLING
+   ========================= */
+
+.container {
+  padding: 30px;
+}
+
+/* Header Glow Effect */
+header h1 {
+  font-size: 28px;
+  background: linear-gradient(90deg,
+    #38bdf8,  /* cyan glow */
+    #6366f1,  /* indigo */
+    #a78bfa   /* soft purple */
+  );
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* =========================
+   🔘 BUTTONS (Premium Gradient)
+   ========================= */
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+/* Blue → Purple Gradient:
+   #3b82f6 = blue
+   #6366f1 = indigo */
+.actions button {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+  padding: 10px 16px;
+  margin: 5px;
+  box-shadow: 0 0 15px rgba(99,102,241,0.4);
+}
+
+.actions button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(99,102,241,0.8);
+}
+
+/* =========================
+   🧊 GLASS CARDS
+   ========================= */
+
+/* Glassmorphism:
+   rgba(255,255,255,0.05) = transparent glass
+*/
+.card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(25px);
+  border-radius: 20px;
+  padding: 20px;
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  /* Shadow layers for depth */
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.6),
+    inset 0 0 10px rgba(255,255,255,0.05);
+
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.8),
+    0 0 20px rgba(99,102,241,0.3);
+}
+
+/* =========================
+   📊 GRID
+   ========================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 25px;
+}
+
+/* =========================
+   🔵 ACTIVITY RINGS
+   ========================= */
+
+.ring-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* Rotate for top-start animation */
+svg {
+  transform: rotate(-90deg);
+}
+
+/* Background ring */
+.bg {
+  stroke: #0f172a; /* deep muted blue */
+}
+
+/* Gradient Progress Ring */
+.progress {
+  stroke: url(#grad);
+  stroke-width: 12;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px #22c55e); /* green glow */
+  transition: stroke-dashoffset 1s ease;
+}
+
+/* =========================
+   🚨 ALERTS
+   ========================= */
+
+/* RED → Critical */
+.red {
+  background: linear-gradient(135deg,#7f1d1d,#ef4444);
+}
+
+/* YELLOW → Warning */
+.yellow {
+  background: linear-gradient(135deg,#78350f,#f59e0b);
+}
+
+/* GREEN → Good */
+.green {
+  background: linear-gradient(135deg,#14532d,#22c55e);
+}
+
+.alert {
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+/* =========================
+   🤖 AI CARDS
+   ========================= */
+
+/* Gradient:
+   blue → purple for AI feel */
+.rec {
+  background: linear-gradient(135deg,
+    #1d4ed8,  /* strong blue */
+    #7c3aed   /* neon purple */
+  );
+  padding: 15px;
+  border-radius: 15px;
+  margin: 10px 0;
+
+  box-shadow: 0 0 20px rgba(124,58,237,0.4);
+  transition: all 0.3s ease;
+}
+
+.rec:hover {
+  transform: scale(1.03);
+}
+
+/* AI Button */
+.rec button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: #0f172a;
+  color: white;
+}
+
+/* Completed = green success */
+.done {
+  background: #22c55e !important;
+  box-shadow: 0 0 15px #22c55e;
+}
+
+/* =========================
+   📈 TREND TEXT
+   ========================= */
+
+#trendText {
+  font-size: 18px;
+  font-weight: bold;
+  color: #38bdf8; /* cyan highlight */
+}
+
+/* =========================
+   🌙 DARK / LIGHT MODE
+   ========================= */
+
+.light {
+  background: #f1f5f9; /* light gray */
+  color: #0f172a;
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Health AI Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h1>Health Dashboard</h1>
+  <button onclick="toggleTheme()">🌙</button>
+</header>
+
+<div class="actions">
+  <button onclick="logWorkout()">🏋 Log Workout</button>
+  <button onclick="dailyCheck()">💧 Water</button>
+</div>
+
+<div class="grid">
+
+<!-- HEART -->
+<div class="card">
+  <h2>Heart Rate Trend</h2>
+  <canvas id="heartChart"></canvas>
+</div>
+
+<!-- ACTIVITY RINGS -->
+<div class="card">
+  <h2>Activity Rings</h2>
+
+  <div class="ring-container">
+
+    <svg width="120" height="120">
+      <defs>
+        <linearGradient id="grad">
+          <stop offset="0%" stop-color="#22c55e"/>
+          <stop offset="100%" stop-color="#4ade80"/>
+        </linearGradient>
+      </defs>
+
+      <circle cx="60" cy="60" r="50" class="bg"/>
+      <circle cx="60" cy="60" r="50" id="stepsProgress" class="progress"/>
+    </svg>
+
+    <svg width="120" height="120">
+      <circle cx="60" cy="60" r="50" class="bg"/>
+      <circle cx="60" cy="60" r="50" id="waterProgress" class="progress"/>
+    </svg>
+
+  </div>
+</div>
+
+<!-- TREND -->
+<div class="card">
+  <h2>Trend Analysis</h2>
+  <p id="trendText"></p>
+</div>
+
+</div>
+
+<!-- ALERTS -->
+<div class="section">
+  <h2>Alerts</h2>
+  <div id="alerts"></div>
+</div>
+
+<!-- AI -->
+<div class="section">
+  <h2>AI Suggestions</h2>
+  <div id="recommendations"></div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
